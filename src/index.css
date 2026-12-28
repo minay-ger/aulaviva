@@ -1,0 +1,378 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --ink: #1b2447;
+  --ink-soft: #4a5580;
+  --edge: #1b2447;
+  --paper: #fffdf8;
+  --bg: #fff8ec;
+  --card: #ffffff;
+  --card-2: #f4f1ff;
+  --line: rgba(27, 36, 71, 0.12);
+  --line-2: rgba(27, 36, 71, 0.24);
+  --hl: #fff1b8;
+  --hl-soft: #fff6e0;
+  --head-bg: rgba(255, 253, 248, 0.9);
+  --sun: #ffc83d;
+  --mint: #1faf7a;
+  --blue: #2f8cff;
+  --grape: #8a5cf6;
+  --orange: #ff8a1f;
+  --teal: #14a3b8;
+  --pink: #ff5fa2;
+  --red: #ff4d5e;
+  --display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --r: 22px;
+  --sh: 0 5px 0 var(--edge);
+  --sh-sm: 0 3px 0 var(--edge);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #eef1fb;
+  --ink-soft: #b4bcdc;
+  --edge: #05081a;
+  --paper: #151b33;
+  --bg: #0f1429;
+  --card: #1c2444;
+  --card-2: #27315c;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --hl: #3d3921;
+  --hl-soft: #262e50;
+  --head-bg: rgba(15, 20, 41, 0.9);
+  color-scheme: dark;
+}
+
+/* Accessibility modifiers */
+:root.a11y-spacing body {
+  letter-spacing: 0.045em;
+  word-spacing: 0.14em;
+  line-height: 1.65;
+}
+
+:root.a11y-contrast {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --ink: #000000;
+  --ink-soft: #1e1e1e;
+  --edge: #000000;
+  --line: rgba(0, 0, 0, 0.35);
+  --line-2: rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"].a11y-contrast {
+  --bg: #000000;
+  --card: #0c0c0c;
+  --ink: #ffff00;
+  --ink-soft: #f5f5f5;
+  --edge: #ffff00;
+  --line: rgba(255, 255, 0, 0.4);
+  --line-2: rgba(255, 255, 0, 0.7);
+}
+
+:root.a11y-reduced * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+:root.a11y-legible body {
+  font-family: Verdana, 'Trebuchet MS', 'Nunito', sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--font-scale, 1));
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight: 700;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3.5px solid var(--sun);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+}
+
+.font-display {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.stroke-title {
+  -webkit-text-stroke: 5px var(--edge);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--edge);
+}
+
+@media (max-width: 640px) {
+  .stroke-title {
+    -webkit-text-stroke: 3.5px var(--edge);
+    text-shadow: 0 3.5px 0 var(--edge);
+  }
+}
+
+.stroke-sm {
+  -webkit-text-stroke: 3px var(--edge);
+  paint-order: stroke fill;
+}
+
+/* Soft notebook grid behind hero */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 25%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 85% at 50% 25%, #000 0%, transparent 100%);
+}
+
+/* Tactile sticker buttons */
+.btn-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 3px solid var(--edge);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--edge);
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.btn-sticker:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--edge);
+}
+
+.btn-sticker:active {
+  transform: translateY(2.5px);
+  box-shadow: 0 1.5px 0 var(--edge);
+}
+
+.btn-sticker:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Glass glossy doors (inspired by Olesur door cards, refined for crisp above-the-fold fit) */
+.door-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 3.5px solid var(--edge);
+  border-radius: 24px;
+  color: #fff;
+  box-shadow: 0 6px 0 var(--edge), inset 0 3px 0 rgba(255, 255, 255, 0.36), inset 0 -6px 14px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.door-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 55%, transparent 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%);
+}
+
+.door-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--edge), inset 0 3px 0 rgba(255, 255, 255, 0.42), inset 0 -6px 14px rgba(0, 0, 0, 0.16);
+}
+
+.door-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--edge);
+}
+
+.door-card:hover .door-emblem {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.door-emblem {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tool cards */
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 3px solid var(--edge);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--card-shadow, var(--edge));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 var(--card-shadow, var(--edge));
+}
+
+.tool-card:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 0 var(--card-shadow, var(--edge));
+}
+
+/* 3D Memory Card Flip */
+.memory-card {
+  perspective: 900px;
+}
+
+.memory-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.34, 1.25, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.memory-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-back {
+  transform: rotateY(180deg);
+}
+
+/* Modal entrance animation */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
+  background-clip: content-box;
+}
+
+/* Dotted tracing text style */
+.tracing-text {
+  font-family: var(--body);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* A4 Print Layout — prints only the active printable worksheet cleanly */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-sheet,
+  #printable-sheet * {
+    visibility: visible;
+  }
+
+  #printable-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

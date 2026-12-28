@@ -1,0 +1,27 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+dist
+dist-ssr
+*.local
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Hosting & CLI state
+.firebase
+.vercel
+.netlify
+.wrangler
+
+# Logs & OS files
+logs
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
